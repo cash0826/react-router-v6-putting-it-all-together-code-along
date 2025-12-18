@@ -1,7 +1,13 @@
-import { Link, Outlet } from "react-router-dom"
+import { Link, Outlet, useOutletContext, useParams } from "react-router-dom"
 
 function BookstoreCard() {
-    const bookstore = null
+    {/* get value of bookstores from outlet context */}
+    const { bookstores } = useOutletContext()
+    {/* get id of bookstore from route params */}
+    const { id } = useParams()
+
+    {/* find bookstore id and all bookstores */}
+    const bookstore = bookstores.find(b => b.id === id)
   
     if (!bookstore) return <h2>Bookstore not found.</h2>
   
@@ -13,16 +19,14 @@ function BookstoreCard() {
         <ul>
           {bookstore.books.map(book => (
             <li key={book.id}>
-              {/* update to Link component */}
               <Link to={`books/${book.id}`}>{book.title}</Link>
             </li>
           ))}
         </ul>
-        {/* update to Link component */}
         <Link to="books/new">Add New Book</Link>
         <Outlet />
       </div>
     )
 }
 
-export default BookstoreCard
+export default BookstoreCard 
