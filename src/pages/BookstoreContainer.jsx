@@ -7,9 +7,9 @@ const BookstoreContainer = () => {
 
   useEffect(() => {
     fetch("http://localhost:4000/bookstores")
-      .then((r) => r.json())
-      .then(setBookstores)
-      .catch(console.error)
+      .then(r => r.json())
+      .then(data => setBookstores(data))
+      .catch(error => console.log("Error fetching bookstores:", error))
   }, [])
 
   const addBookstore = (newBookstore) => {
