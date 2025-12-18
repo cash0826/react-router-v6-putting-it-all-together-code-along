@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react"
 import NavBar from "../components/NavBar"
+import { Outlet, Link } from "react-router-dom"
 
 const BookstoreContainer = () => {
   const [bookstores, setBookstores] = useState([])
 
   useEffect(() => {
     fetch("http://localhost:4000/bookstores")
-      .then((r) => r.json())
-      .then(setBookstores)
-      .catch(console.error)
+      .then(r => r.json())
+      .then(data => setBookstores(data))
+      .catch(error => console.log("Error fetching bookstores:", error))
   }, [])
 
   const addBookstore = (newBookstore) => {
@@ -29,7 +30,9 @@ const BookstoreContainer = () => {
       <NavBar />
       <main>
         <h1>🏬 Bookstores Directory</h1>
-        <a>Add a new Bookstore</a>
+        <Link to="new">Add a new Bookstore</Link>
+	 {/* add context for bookstore, addBookstore, and updateBookstore */}
+        <Outlet context={{bookstores, addBookstore, updateBookstore}}/>
       </main>
     </>
   )
